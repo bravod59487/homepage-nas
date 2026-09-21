@@ -35,6 +35,24 @@
           username: "{{HOMEPAGE_VAR_CALIBRE_USER}}"
           password: "{{HOMEPAGE_VAR_CALIBRE_PASS}}"
 
+    - YouTube 觀看:
+        icon: si-youtube
+        href: http://{{HOMEPAGE_VAR_NAS}}:8931
+        description: 多帳號隔離 + 觀看時長紀錄 (yt-profiles)
+        server: local
+        container: yt-collector
+        widget:
+          type: customapi
+          url: http://{{HOMEPAGE_VAR_NAS}}:8931/api/homepage
+          mappings:
+            - field: total_hours
+              label: 本週總計
+              suffix: h
+            - field: accounts
+              label: 帳號
+            - field: week
+              label: 週次
+
 - 智慧家庭:
     - Home Assistant:
         icon: home-assistant.png
@@ -55,11 +73,6 @@
           #     label: 大門
           #   - state: sensor.roborock_battery
           #     label: 掃地機電量
-
-    - 監視器總覽:
-        icon: mdi-cctv
-        href: http://{{HOMEPAGE_VAR_NAS}}:8123/lovelace/cameras
-        description: C220 x2 / 小米 x2 (走 HA 儀表板)
 
 - 生產力:
     - Nextcloud:

@@ -102,7 +102,7 @@ Homepage 同時顯示兩台機器的容器狀態：
 要補的話到 DSM → Container Manager → 容器，把實際名稱填進對應服務的
 `container:` 欄位。目前已填的有 `immich_server`、`calibre-web`、
 `homeassistant`、`nextcloud-app`、`n8n`、`uptime-kuma`、`adguardhome`、
-`homepage`、`catv_*`、`dbi_nginx`、`e-paper_photo_frame-epf-1`。
+`homepage`、`catv_*`、`dbi_nginx`、`e-paper_photo_frame-epf-1`、`yt-collector`。
 
 另外 `widgets.yaml` 的 `resources` 區塊在 Docker Desktop 環境下讀到的是
 **WSL2 虛擬機**的數字，不是 Windows 主機真實用量 —— 不過這份是跑在 NAS 上，
