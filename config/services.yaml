@@ -208,7 +208,7 @@
 
     - 電子紙相框:
         icon: mdi-image-frame
-        href: http://{{HOMEPAGE_VAR_NAS}}:15889/setting
+        href: http://{{HOMEPAGE_VAR_NAS}}:15001/setting
         description: 相框設定介面
         server: local
         container: e-paper_photo_frame-epf-1

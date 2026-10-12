@@ -14,13 +14,14 @@ services:
     container_name: homepage
     restart: unless-stopped
     ports:
-      - 3000:3000
+      # 改 port 只要在 .env 設 HOMEPAGE_PORT，ALLOWED_HOSTS 會跟著變
+      - ${HOMEPAGE_PORT:-3000}:3000
     env_file:
       - .env
     environment:
       - TZ=Asia/Taipei
       # 沒填這行會顯示 "Host validation failed"
-      - HOMEPAGE_ALLOWED_HOSTS=localhost:3000,127.0.0.1:3000,192.168.3.100:3000,homeassistant.local:3000
+      - HOMEPAGE_ALLOWED_HOSTS=localhost:${HOMEPAGE_PORT:-3000},127.0.0.1:${HOMEPAGE_PORT:-3000},192.168.3.100:${HOMEPAGE_PORT:-3000},homeassistant.local:${HOMEPAGE_PORT:-3000}
     volumes:
       - ./config:/app/config
       - ./images:/app/public/images
