@@ -37,19 +37,13 @@ docker restart homepage      # 大部分 yaml 改動 Homepage 會自己 reload
 
 ---
 
-## 雙來源架構
+## 容器狀態來源
 
-Homepage 同時顯示兩台機器的容器狀態：
+Homepage 直接掛 NAS 本機的 `/var/run/docker.sock`（唯讀）讀取容器狀態，設定在
+`config\docker.yaml`，服務卡片用 `server: local` 指定。
 
-| `server:` | 讀取方式 | 對象 |
-|---|---|---|
-| `local` | 直接掛 NAS 本機的 `/var/run/docker.sock`（唯讀） | NAS 上的容器 |
-| `pc` | 透過 PC 的唯讀 socket-proxy（`192.168.3.11:2375`） | 這台 PC 的容器 |
-
-設定在 `config\docker.yaml`。PC 端的細節見 `..\..\socket-proxy\README.md`。
-
-> PC 關機時 Homepage 的「PC 主機」區塊會顯示離線 —— 這是刻意的，正好當作
-> PC 是否在線的指示。
+「PC 主機」區塊只列出 PC 上的服務，不顯示狀態。以前是透過 PC 的 socket-proxy 讀取，
+2026-12-23 移除，不必再為了狀態燈號開放 PC 的 Docker API。
 
 ---
 

@@ -3,7 +3,6 @@
 #  NAS 版設定（Homepage 跑在 192.168.3.100）
 #
 #  server: local  → NAS 本機容器（掛 docker.sock）
-#  server: pc     → PC 192.168.3.11 的容器（透過唯讀 socket-proxy）
 #
 #  ⚠️ NAS 上的容器名稱我不知道，所以先註解起來。
 #     請到 DSM → Container Manager → 容器，把名稱抄給我，我幫你填上。
@@ -149,25 +148,14 @@
         description: BE65 Mesh 主機 (客廳)
 
 - PC 主機:
-    # 這些都在 192.168.3.11，透過唯讀 socket-proxy 讀取狀態。
-    # PC 關機時會顯示離線 —— 這正是你想要的資訊。
+    # 這些都在 192.168.3.11，只列出項目，不讀取容器狀態。
     - Immich 機器學習:
         icon: immich.png
         description: 4070 Ti 負責照片辨識
-        server: pc
-        container: immich_machine_learning
 
     - DIUN:
         icon: mdi-update
         description: 容器更新通知 (每 6 小時)
-        server: pc
-        container: diun
-
-    - Socket Proxy:
-        icon: mdi-shield-lock
-        description: PC 唯讀查詢代理 (3 放行 / 25 封鎖)
-        server: pc
-        container: docker-socket-proxy
 
     - Homepage:
         icon: homepage.png

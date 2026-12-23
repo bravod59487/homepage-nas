@@ -4,7 +4,6 @@
 #
 #  架構：
 #    NAS 上的容器  → 掛載本機 docker.sock 直接讀取（server: local）
-#    PC 上的容器   → 透過 PC 的唯讀 socket-proxy 讀取（server: pc）
 # ============================================================
 name: homepage-nas
 
